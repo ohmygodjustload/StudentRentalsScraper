@@ -36,7 +36,7 @@ Scrapes rental listings from studentrentalslacrosse.com (La Crosse area), cleans
 | `src/main/resources/pipeline.properties` | Defaults (output dir, ID range, delay, campus coords). |
 | `docs/CLI.md` | Full CLI reference. |
 | `docs/BACKGROUND.md` | Why the scraper indexes unlisted pages. |
-| `tickets/` | Open work items (former TODOs). |
+| `tickets/` | Work items, sorted into `implemented/` and `unimplemented/` (`concrete/` or `future/`). |
 | `output/` | Raw, Cleaned, Geocoded, API, Final. |
 
 ---

@@ -94,4 +94,4 @@ See the `*_example.properties` files for the expected format. Missing keys skip 
 
 ## Roadmap
 
-Open tickets live in [`tickets/`](tickets/README.md), including deal scoring, API caching, logging, persistence, and change detection.
+Tickets live in [`tickets/`](tickets/README.md), sorted into implemented work, concrete planned changes (logging, persistence, change detection, and more), and future ideas such as the rental marketplace.
