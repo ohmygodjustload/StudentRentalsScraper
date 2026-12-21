@@ -59,6 +59,8 @@ class AuditCommandTest {
         assertTrue(text.contains("conflict"), text);
         assertTrue(text.contains("Landlord - title vs Landlord field"), text);
         assertTrue(text.contains("Address - title vs breadcrumb address"), text);
+        assertTrue(text.contains("building_vs_manager"), text);
+        assertTrue(text.contains("building_vs_manager ids: 3"), text);
         assertTrue(text.contains("Report saved"), text);
     }
 }

@@ -142,10 +142,10 @@ For bedrooms and bathrooms, the audit CSV shows each source's value plus two cat
 
 The audit also compares the landlord and street address:
 
-- **Landlord:** the title text before the first separator against the site's Landlord field. Case, punctuation, and `LLC`/`Inc` are ignored, and the names agree when one contains the other.
-- **Address:** the title's street segment against the breadcrumb address, ignoring city and state. `N`/`North`, `St`/`Street`, and similar abbreviations are treated as equal.
+- **Landlord:** the title text before the first separator against the site's Landlord field. Case, punctuation, and `LLC`/`Inc` are ignored. Both sides are then mapped through `data/landlord_aliases.csv` (the same file the cleaner uses), and the names agree when one contains the other. If the title is a known building name from `data/landlord_buildings.csv` and the Landlord field matches that building's manager, the result is `building_vs_manager` instead of `conflict`.
+- **Address:** the title's street segment against the breadcrumb address, ignoring city and state. `N`/`North`, `St`/`Street`, and similar abbreviations are treated as equal. A second pass ignores ordinal suffixes (`21th` vs `21st`) and trailing unit words (`Up`, `Down`, `Apt 2`). A match only on that pass is `minor_difference`.
 
-Both use the categories `agree`, `conflict`, `title_missing`, or `field_missing`. The console summary lists conflicting listing IDs for each check.
+Landlord categories are `agree`, `building_vs_manager`, `conflict`, `title_missing`, or `field_missing`. Address categories are `agree`, `minor_difference`, `conflict`, `title_missing`, or `field_missing`. The console summary lists listing IDs for every category other than `agree`.
 
 The audit only reads data. It never changes listings.
 
@@ -155,8 +155,9 @@ The cleaning step (`clean`, `scrape-clean`, and `full`) normalizes landlord name
 
 | File | Header | Meaning |
 |------|--------|---------|
-| `data/landlord_aliases.csv` | `alias,canonical` | The site's Landlord field (exact text) and the name to write to cleaned output |
+| `data/landlord_aliases.csv` | `alias,canonical` | The site's Landlord field (exact text) and the name to write to cleaned output. The audit also uses this file. |
 | `data/address_corrections.csv` | `raw,corrected` | A scraped address and its replacement, applied before generic address normalization |
+| `data/landlord_buildings.csv` | `building,manager` | Building names that appear in titles in place of the landlord. `manager` is the expected Landlord field, or `*` for any manager. Audit only; the cleaner does not rename from this file. |
 
 ```csv
 alias,canonical

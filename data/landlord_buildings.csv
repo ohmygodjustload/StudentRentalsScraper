@@ -1,0 +1,6 @@
+# Building or complex names that appear in listing titles in place of the landlord.
+# manager = the site's Landlord field for that building, or * if any manager is expected.
+# Only used by the audit; the cleaner never renames landlords from this file.
+building,manager
+Lancer Village,Wise Properties
+Off-Campus La Crosse,Hilton Properties

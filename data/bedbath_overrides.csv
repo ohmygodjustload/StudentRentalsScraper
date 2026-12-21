@@ -7,3 +7,4 @@ id,expectedField,beds,baths,note
 868,3/1,Studio,1,"Badger West (430 12th St N); description lists only studio floorplans (ORI Flex/Form/Edge Studio)"
 704,6/1,6,2,"Title says 6br/2ba; description says '6 LARGE bedrooms ... 2 bathrooms'"
 742,5/1.5,5,2.5,"Title says 5br/2.5ba; description says '5 Bedroom, 2.5 bath'"
+881,2/1,2,1.5,"The Canterbury at 2012 Campbell Rd; landlord floor plans list the 2-bedroom units as 1.5 bath. Title says 2br/1.5ba; site field says 2/1"

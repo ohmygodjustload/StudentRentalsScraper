@@ -3,7 +3,7 @@ id: 022
 title: Landlord/address audit refinement and remaining bed/bath conflicts
 area: clean
 priority: low
-status: open
+status: done
 ---
 
 # Landlord/address audit refinement and remaining bed/bath conflicts
@@ -31,3 +31,17 @@ Separately, seven bed/bath conflicts are still unresolved because their descript
 - Overlaps with ticket 009 (externalize landlord/address maps). Do 009 first or together, so the alias map lives in one place.
 - The audit only reads data. Any landlord renaming belongs in the cleaner, not the audit.
 - Bed/bath listings already confirmed correct in the site field (title was wrong): 293, 456, 709, 747. They keep the `bedbath_conflict` flag, which is expected.
+
+## Outcome
+
+Re-running `.\srs.ps1 audit` on the 11/14/2026 scrape now reports 0 landlord conflicts and 0 address conflicts. Five landlord rows are `building_vs_manager` (3, 4, 5, 460, 818). Two address rows are `minor_difference` (293, 542).
+
+Hand check of the seven bed/bath listings, 12/20/2026:
+
+- **23:** Title `3br/1ba`, field `2/1`. The listing description says "Large bedrooms - 2 w/porch". No override; the site field matches the description. Title looks wrong.
+- **353:** Title `5br/1ba`, field `5/2`. Listing page has no bath count. Left unresolved.
+- **371:** Title `5br/1ba`, field `5/2`. Listing page says "4-5 bedroom" and does not state baths. County records list 2 baths for 104 17th Pl S, which matches the field, but that is not enough to treat as a hand-verified override. Left unresolved.
+- **492:** Title `5br/2ba`, field `5/1`. Listing page has no counts. 608's site lists `221 14th Street S` as 5 bed / 2 bath, which is a different street from this listing's `221 14th St N`. Left unresolved.
+- **810:** Title `3br/1ba`, field `4/1`. Listing page has no bedroom count. Left unresolved.
+- **854:** Title `4br/2ba`, field `4/1`. Listing page has no bath count. A HotPads copy says 4 bed / 2 bath, which may just repeat the title. Left unresolved.
+- **881:** Title `2br/1.5ba`, field `2/1`. The Canterbury floor plans at 2012 Campbell Rd list the 2-bedroom units as 1.5 bath. Override added: `881,2/1,2,1.5`.

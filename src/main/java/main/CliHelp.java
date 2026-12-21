@@ -121,7 +121,7 @@ public final class CliHelp {
                     ".\\srs.ps1 status");
             case AUDIT -> detail(
                     "audit",
-                    "Compares bedroom and bathroom counts from the listing title, the site's Bed/Bath field, and the description text. Read-only: it does not change any listing data.",
+                    "Compares bedroom and bathroom counts from the listing title, the site's Bed/Bath field, and the description text, and compares the title's landlord and street address with the site fields. Read-only: it does not change any listing data.",
                     "Latest output/Raw/listings_scraped_*.json (needs a scrape made with rawDescription).",
                     "output/Audit/bedbath_audit_*.csv and a console summary.",
                     "None.",

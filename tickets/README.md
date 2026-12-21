@@ -19,6 +19,7 @@ Status values: `open`, `in_progress`, `done`.
 | [001](implemented/001-deal-scorer.md) | DealScorer class | scoring | high |
 | [002](implemented/002-api-response-caching.md) | TravelTime/WalkScore response caching | api | medium |
 | [009](implemented/009-externalize-maps.md) | Externalize landlord/address maps | clean | medium |
+| [022](implemented/022-landlord-address-audit-refinement.md) | Landlord/address audit refinement and remaining bed/bath conflicts | clean | low |
 
 ## Unimplemented: concrete
 
@@ -33,7 +34,6 @@ Status values: `open`, `in_progress`, `done`.
 | [019](unimplemented/concrete/019-integration-testing.md) | Integration testing | testing | medium | none |
 | [020](unimplemented/concrete/020-docker-containerization.md) | Docker containerization | infra | low | none |
 | [021](unimplemented/concrete/021-progress-indicator.md) | CLI progress bar and time estimates | cli | low | none |
-| [022](unimplemented/concrete/022-landlord-address-audit-refinement.md) | Landlord/address audit refinement and remaining bed/bath conflicts | clean | low | written, not built |
 
 ## Unimplemented: future
 
@@ -55,21 +55,20 @@ Plan each ticket right before building it, so the plan reflects the code as it i
 
 | Step | Ticket | Why here |
 |------|--------|----------|
-| 1 | 022 | A plan already exists. It fixes audit noise and settles the seven bed/bath conflicts that affect the data you share. |
-| 2 | 019 | End-to-end tests first, so the changes below can't silently break the output. 020 depends on it. |
-| 3 | 003 | Logging touches almost every class. Doing it before more features avoids converting new code later. Design it together with 021. |
-| 4 | 021 | Small and self-contained. It builds on the logging decision from 003. |
-| 5 | 004 | Persistence. 005 can't start without it. |
-| 6 | 005 | Change detection, built on 004. |
-| 7 | 007 | A debugging tool. It is easier to design once logging and persistence exist. |
-| 8 | 008 | Optional cleaner polish. Only matters if the feature fields look messy in real output. |
-| 9 | 010 | New commute column. Depends on nothing, so it can move earlier if you want it. |
-| 10 | 020 | Only worth it once scheduled or hosted runs are real. Needs 019. |
-| 11 | 006 | Research first: find a usable rent data source before planning an integration. |
-| 12 | 012 | Validate the marketplace idea before any build work. |
-| 13 | 016 | Trust, safety, and legal limits shape what the portals can do. |
-| 14 | 013 | Multi-city shape, informed by 012 and 016. |
-| 15 | 014, 015 | The landlord and renter portals. They can be planned together. |
-| 16 | 017 | Monetization and the La Crosse pilot, once there is something to pilot. |
-| 17 | 011 | The epic closes when 012 to 017 are done or cancelled. |
-| 18 | 018 | A separate product (NYC). Only revisit after the La Crosse tool is settled. |
+| 1 | 019 | End-to-end tests first, so the changes below can't silently break the output. 020 depends on it. |
+| 2 | 003 | Logging touches almost every class. Doing it before more features avoids converting new code later. Design it together with 021. |
+| 3 | 021 | Small and self-contained. It builds on the logging decision from 003. |
+| 4 | 004 | Persistence. 005 can't start without it. |
+| 5 | 005 | Change detection, built on 004. |
+| 6 | 007 | A debugging tool. It is easier to design once logging and persistence exist. |
+| 7 | 008 | Optional cleaner polish. Only matters if the feature fields look messy in real output. |
+| 8 | 010 | New commute column. Depends on nothing, so it can move earlier if you want it. |
+| 9 | 020 | Only worth it once scheduled or hosted runs are real. Needs 019. |
+| 10 | 006 | Research first: find a usable rent data source before planning an integration. |
+| 11 | 012 | Validate the marketplace idea before any build work. |
+| 12 | 016 | Trust, safety, and legal limits shape what the portals can do. |
+| 13 | 013 | Multi-city shape, informed by 012 and 016. |
+| 14 | 014, 015 | The landlord and renter portals. They can be planned together. |
+| 15 | 017 | Monetization and the La Crosse pilot, once there is something to pilot. |
+| 16 | 011 | The epic closes when 012 to 017 are done or cancelled. |
+| 17 | 018 | A separate product (NYC). Only revisit after the La Crosse tool is settled. |

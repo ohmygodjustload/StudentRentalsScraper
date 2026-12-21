@@ -68,8 +68,11 @@ public final class AuditCommand {
         }
 
         List<Row> rows = new BedBathAudit().audit(apartments);
+        LandlordAddressAudit audit = LandlordAddressAudit.loadDefault();
+        out.println("[Audit] Landlord aliases: " + audit.aliasCount()
+                + ", known buildings: " + audit.buildingCount());
         List<LandlordAddressAudit.Result> consistency = apartments.stream()
-                .map(LandlordAddressAudit::check)
+                .map(audit::check)
                 .toList();
         Files.createDirectories(paths.auditDir());
         Path csv = paths.bedBathAuditCsv();
@@ -86,34 +89,37 @@ public final class AuditCommand {
     private void printLandlordAddressSummary(List<Apartment> apartments, List<LandlordAddressAudit.Result> results) {
         Map<Check, Integer> landlord = new EnumMap<>(Check.class);
         Map<Check, Integer> address = new EnumMap<>(Check.class);
-        List<String> landlordConflicts = new ArrayList<>();
-        List<String> addressConflicts = new ArrayList<>();
+        Map<Check, List<String>> landlordIds = new EnumMap<>(Check.class);
+        Map<Check, List<String>> addressIds = new EnumMap<>(Check.class);
         for (int i = 0; i < results.size(); i++) {
             LandlordAddressAudit.Result r = results.get(i);
             String id = apartments.get(i).getId();
             landlord.merge(r.landlord(), 1, Integer::sum);
             address.merge(r.address(), 1, Integer::sum);
-            if (r.landlord() == Check.CONFLICT) {
-                landlordConflicts.add(id);
+            if (r.landlord() != Check.AGREE) {
+                landlordIds.computeIfAbsent(r.landlord(), k -> new ArrayList<>()).add(id);
             }
-            if (r.address() == Check.CONFLICT) {
-                addressConflicts.add(id);
+            if (r.address() != Check.AGREE) {
+                addressIds.computeIfAbsent(r.address(), k -> new ArrayList<>()).add(id);
             }
         }
 
         out.println();
         out.println("Landlord - title vs Landlord field:");
-        landlord.forEach((k, v) -> out.printf("  %-16s %d%n", k.name().toLowerCase(), v));
-        if (!landlordConflicts.isEmpty()) {
-            out.println("  conflict ids: " + String.join(", ", landlordConflicts));
-        }
+        printCategorySummary(landlord, landlordIds);
 
         out.println();
         out.println("Address - title vs breadcrumb address:");
-        address.forEach((k, v) -> out.printf("  %-16s %d%n", k.name().toLowerCase(), v));
-        if (!addressConflicts.isEmpty()) {
-            out.println("  conflict ids: " + String.join(", ", addressConflicts));
-        }
+        printCategorySummary(address, addressIds);
+    }
+
+    private void printCategorySummary(Map<Check, Integer> counts, Map<Check, List<String>> ids) {
+        counts.forEach((k, v) -> out.printf("  %-20s %d%n", k.name().toLowerCase(), v));
+        ids.forEach((k, list) -> {
+            if (!list.isEmpty()) {
+                out.println("  " + k.name().toLowerCase() + " ids: " + String.join(", ", list));
+            }
+        });
     }
 
     private void printSummary(String label, List<Row> rows, boolean beds) {
